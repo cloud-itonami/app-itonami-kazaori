@@ -18,39 +18,41 @@ import type {
 
 export namespace EmergencySupplyDispatch {
   export type PropertyKeys =
-    | 'carveOutApproved'
-    | 'carveOutId'
+    | 'canonicalTargetId'
+    | 'carveOutLinked'
     | 'createdAt'
-    | 'declarationId'
-    | 'destinationRegion'
+    | 'destinationZone'
+    | 'dispatchDigest'
     | 'dispatchedAt'
-    | 'dispatchId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'quantity'
+    | 'repositoryAnchorId'
     | 'supplyCategory'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorizingDeclaration: $SingleLinkAccessor<EmergencyDeclaration>;
-    readonly requiringCarveOut: $SingleLinkAccessor<EmergencyCarveOutLog>;
+    readonly carveOutLogs: EmergencyCarveOutLog.ObjectSet;
+    readonly parentDeclaration: $SingleLinkAccessor<EmergencyDeclaration>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CarveOutApproved'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly carveOutApproved: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CarveOutId'
+     *   display name: 'CarveOutLinked'
      */
-    readonly carveOutId: $PropType['string'] | undefined;
+    readonly carveOutLinked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -60,15 +62,15 @@ export namespace EmergencySupplyDispatch {
     /**
      *   property status: active
      *
-     *   display name: 'DeclarationId'
+     *   display name: 'DestinationZone'
      */
-    readonly declarationId: $PropType['string'] | undefined;
+    readonly destinationZone: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DestinationRegion'
+     *   display name: 'DispatchDigest'
      */
-    readonly destinationRegion: $PropType['string'] | undefined;
+    readonly dispatchDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,15 +80,15 @@ export namespace EmergencySupplyDispatch {
     /**
      *   property status: active
      *
-     *   display name: 'DispatchId'
-     */
-    readonly dispatchId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -102,9 +104,21 @@ export namespace EmergencySupplyDispatch {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Quantity'
      */
     readonly quantity: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,16 +158,16 @@ export interface EmergencySupplyDispatch extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EmergencySupplyDispatch';
-  primaryKeyApiName: 'dispatchId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EmergencySupplyDispatch.ObjectSet;
     props: EmergencySupplyDispatch.Props;
     linksType: EmergencySupplyDispatch.Links;
     strictProps: EmergencySupplyDispatch.StrictProps;
-    requiredProps: 'dispatchId';
+    requiredProps: 'entityId';
     apiName: 'EmergencySupplyDispatch';
-    description: 'A record of emergency supply shipments (food, water, medical, shelter) dispatched in response to a declared emergency.';
+    description: 'Record of emergency supply shipments dispatched in response to a declared emergency.';
     displayName: 'Emergency Supply Dispatch';
     icon: {
       type: 'blueprint';
@@ -162,31 +176,31 @@ export interface EmergencySupplyDispatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizingDeclaration: $ObjectMetadata.Link<EmergencyDeclaration, false>;
-      requiringCarveOut: $ObjectMetadata.Link<EmergencyCarveOutLog, false>;
+      carveOutLogs: $ObjectMetadata.Link<EmergencyCarveOutLog, true>;
+      parentDeclaration: $ObjectMetadata.Link<EmergencyDeclaration, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'dispatchId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CarveOutApproved'
+       *   display name: 'CanonicalTargetId'
        */
-      carveOutApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CarveOutId'
+       *   display name: 'CarveOutLinked'
        */
-      carveOutId: $PropertyDef<'string', 'nullable', 'single'>;
+      carveOutLinked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +210,15 @@ export interface EmergencySupplyDispatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeclarationId'
+       *   display name: 'DestinationZone'
        */
-      declarationId: $PropertyDef<'string', 'nullable', 'single'>;
+      destinationZone: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DestinationRegion'
+       *   display name: 'DispatchDigest'
        */
-      destinationRegion: $PropertyDef<'string', 'nullable', 'single'>;
+      dispatchDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,15 +228,15 @@ export interface EmergencySupplyDispatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DispatchId'
-       */
-      dispatchId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -238,9 +252,21 @@ export interface EmergencySupplyDispatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Quantity'
        */
       quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,7 +288,7 @@ export interface EmergencySupplyDispatch extends $ObjectTypeDefinition {
     };
     rid: 'ri.EmergencySupplyDispatch';
     status: 'ACTIVE';
-    titleProperty: 'dispatchId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -272,7 +298,7 @@ export const EmergencySupplyDispatch = {
   type: 'object',
   apiName: 'EmergencySupplyDispatch',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'dispatchId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EmergencySupplyDispatch',

@@ -17,30 +17,33 @@ import type {
 
 export namespace SilentKazaoriReview {
   export type PropertyKeys =
-    | 'complianceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'findingsSummary'
-    | 'gatesPassed'
+    | 'findingsDigest'
     | 'governanceStatus'
-    | 'reviewDate'
-    | 'reviewerRole'
-    | 'reviewId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewCompletedAt'
+    | 'reviewerIdentity'
+    | 'reviewPassed'
+    | 'reviewScope'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly reviewRecords: EmergencyDeclaration.ObjectSet;
+    readonly parentDeclaration: $SingleLinkAccessor<EmergencyDeclaration>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,21 +59,21 @@ export namespace SilentKazaoriReview {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FindingsSummary'
+     *   display name: 'FindingsDigest'
      */
-    readonly findingsSummary: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GatesPassed'
-     */
-    readonly gatesPassed: $PropType['boolean'] | undefined;
+    readonly findingsDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +83,39 @@ export namespace SilentKazaoriReview {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reviewDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerRole'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewerRole: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewId'
+     *   display name: 'ReviewCompletedAt'
      */
-    readonly reviewId: $PropType['string'];
+    readonly reviewCompletedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewerIdentity'
+     */
+    readonly reviewerIdentity: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewPassed'
+     */
+    readonly reviewPassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewScope'
+     */
+    readonly reviewScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface SilentKazaoriReview extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SilentKazaoriReview';
-  primaryKeyApiName: 'reviewId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SilentKazaoriReview.ObjectSet;
     props: SilentKazaoriReview.Props;
     linksType: SilentKazaoriReview.Links;
     strictProps: SilentKazaoriReview.StrictProps;
-    requiredProps: 'reviewId';
+    requiredProps: 'entityId';
     apiName: 'SilentKazaoriReview';
-    description: 'An internal governance review record that audits emergency actions for compliance with declaration gates, consent requirements, and Sphere/ICRC/IFRC standards.';
+    description: 'Governed silent review record for auditing emergency response actions without public disclosure.';
     displayName: 'Silent Kazaori Review';
     icon: {
       type: 'blueprint';
@@ -146,24 +167,24 @@ export interface SilentKazaoriReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reviewRecords: $ObjectMetadata.Link<EmergencyDeclaration, true>;
+      parentDeclaration: $ObjectMetadata.Link<EmergencyDeclaration, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'reviewId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,21 +200,21 @@ export interface SilentKazaoriReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FindingsSummary'
+       *   display name: 'FindingsDigest'
        */
-      findingsSummary: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GatesPassed'
-       */
-      gatesPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      findingsDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +224,39 @@ export interface SilentKazaoriReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewDate'
+       *   display name: 'OntologyVerificationState'
        */
-      reviewDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerRole'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewerRole: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewId'
+       *   display name: 'ReviewCompletedAt'
        */
-      reviewId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      reviewCompletedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewerIdentity'
+       */
+      reviewerIdentity: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewPassed'
+       */
+      reviewPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewScope'
+       */
+      reviewScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface SilentKazaoriReview extends $ObjectTypeDefinition {
     };
     rid: 'ri.SilentKazaoriReview';
     status: 'ACTIVE';
-    titleProperty: 'reviewId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const SilentKazaoriReview = {
   type: 'object',
   apiName: 'SilentKazaoriReview',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'reviewId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SilentKazaoriReview',

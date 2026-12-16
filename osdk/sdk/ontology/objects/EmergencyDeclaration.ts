@@ -5,6 +5,8 @@ import type { DamageAssessmentReport } from './DamageAssessmentReport.js';
 import type { EmergencySupplyDispatch } from './EmergencySupplyDispatch.js';
 import type { EvacuationCheckIn } from './EvacuationCheckIn.js';
 import type { SilentKazaoriReview } from './SilentKazaoriReview.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,24 +22,28 @@ import type {
 
 export namespace EmergencyDeclaration {
   export type PropertyKeys =
-    | 'affectedRegionCode'
-    | 'attestationRequired'
+    | 'attestationDigest'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'declarationId'
+    | 'declarationType'
     | 'declaredAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hazardType'
-    | 'reviewId'
+    | 'issuingAuthority'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'severityLevel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly assessmentReports: DamageAssessmentReport.ObjectSet;
-    readonly auditedDeclaration: $SingleLinkAccessor<SilentKazaoriReview>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly evacuationCheckIns: EvacuationCheckIn.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly silentReviews: SilentKazaoriReview.ObjectSet;
     readonly supplyDispatches: EmergencySupplyDispatch.ObjectSet;
   }
 
@@ -45,15 +51,15 @@ export namespace EmergencyDeclaration {
     /**
      *   property status: active
      *
-     *   display name: 'AffectedRegionCode'
+     *   display name: 'AttestationDigest'
      */
-    readonly affectedRegionCode: $PropType['string'] | undefined;
+    readonly attestationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AttestationRequired'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationRequired: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,9 +69,9 @@ export namespace EmergencyDeclaration {
     /**
      *   property status: active
      *
-     *   display name: 'DeclarationId'
+     *   display name: 'DeclarationType'
      */
-    readonly declarationId: $PropType['string'];
+    readonly declarationType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,6 +87,12 @@ export namespace EmergencyDeclaration {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -93,15 +105,21 @@ export namespace EmergencyDeclaration {
     /**
      *   property status: active
      *
-     *   display name: 'HazardType'
+     *   display name: 'IssuingAuthority'
      */
-    readonly hazardType: $PropType['string'] | undefined;
+    readonly issuingAuthority: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reviewId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,16 +159,16 @@ export interface EmergencyDeclaration extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EmergencyDeclaration';
-  primaryKeyApiName: 'declarationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EmergencyDeclaration.ObjectSet;
     props: EmergencyDeclaration.Props;
     linksType: EmergencyDeclaration.Links;
     strictProps: EmergencyDeclaration.StrictProps;
-    requiredProps: 'declarationId';
+    requiredProps: 'entityId';
     apiName: 'EmergencyDeclaration';
-    description: 'A formal declaration of a disaster emergency event (earthquake, typhoon, flood, wildfire, pandemic, power outage, water/food shortage, building damage, or mass evacuation) that gat';
+    description: 'Formal declaration of a disaster emergency event that gates all downstream response actions.';
     displayName: 'Emergency Declaration';
     icon: {
       type: 'blueprint';
@@ -159,33 +177,35 @@ export interface EmergencyDeclaration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       assessmentReports: $ObjectMetadata.Link<DamageAssessmentReport, true>;
-      auditedDeclaration: $ObjectMetadata.Link<SilentKazaoriReview, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       evacuationCheckIns: $ObjectMetadata.Link<EvacuationCheckIn, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      silentReviews: $ObjectMetadata.Link<SilentKazaoriReview, true>;
       supplyDispatches: $ObjectMetadata.Link<EmergencySupplyDispatch, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'declarationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AffectedRegionCode'
+       *   display name: 'AttestationDigest'
        */
-      affectedRegionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      attestationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AttestationRequired'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,9 +215,9 @@ export interface EmergencyDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeclarationId'
+       *   display name: 'DeclarationType'
        */
-      declarationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      declarationType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,6 +233,12 @@ export interface EmergencyDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -225,15 +251,21 @@ export interface EmergencyDeclaration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HazardType'
+       *   display name: 'IssuingAuthority'
        */
-      hazardType: $PropertyDef<'string', 'nullable', 'single'>;
+      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewId'
+       *   display name: 'OntologyVerificationState'
        */
-      reviewId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -255,7 +287,7 @@ export interface EmergencyDeclaration extends $ObjectTypeDefinition {
     };
     rid: 'ri.EmergencyDeclaration';
     status: 'ACTIVE';
-    titleProperty: 'declarationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -265,7 +297,7 @@ export const EmergencyDeclaration = {
   type: 'object',
   apiName: 'EmergencyDeclaration',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'declarationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EmergencyDeclaration',

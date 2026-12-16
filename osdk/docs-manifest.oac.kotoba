@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kazaori
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kazaoriciviliandisasterresponse.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kazaori")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 7756)
+    (:md/sha256 "9f43b461afb30ebbb439e4f938493a25961a228397cb64c1bdc4356056ae61d9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 6166)
+    (:md/sha256 "54f61692a6199b62e1b90f468067a269686d8965abd543f5e75d645fe0cd7990"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6766)
+    (:md/sha256 "ab6bfb6b8336317d5119371172b966388ef779db94b14fc36510690307cee731"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "registry/VERIFICATION.md")
+    (:md/role :doc)
+    (:md/bytes 7660)
+    (:md/sha256 "3613ab8a7c080827be6d84492568b09939bfa6c0f16040fd010124f64c118d36"))
+
+)

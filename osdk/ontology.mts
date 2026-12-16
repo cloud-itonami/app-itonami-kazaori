@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kazaori under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,24 @@ export const objEmergencyDeclaration = defineObject({
   apiName: "EmergencyDeclaration",
   displayName: "Emergency Declaration",
   pluralDisplayName: "Emergency Declarations",
-  description: "A formal declaration of a disaster emergency event (earthquake, typhoon, flood, wildfire, pandemic, power outage, water/food shortage, building damage, or mass evacuation) that gat",
-  primaryKeyPropertyApiName: "declarationId",
-  titlePropertyApiName: "declarationId",
+  description: "Formal declaration of a disaster emergency event that gates all downstream response actions.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    declarationId: str(),
-    hazardType: str(),
+    entityId: str(),
+    declarationType: str(),
     severityLevel: int(),
     declaredAt: ts(),
-    attestationRequired: bool(),
-    affectedRegionCode: str(),
-    reviewId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    issuingAuthority: str(),
+    attestationDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,22 +155,24 @@ export const objDamageAssessmentReport = defineObject({
   apiName: "DamageAssessmentReport",
   displayName: "Damage Assessment Report",
   pluralDisplayName: "Damage Assessment Reports",
-  description: "A structured report documenting assessed physical, infrastructural, and human impact following a declared emergency event.",
-  primaryKeyPropertyApiName: "reportId",
-  titlePropertyApiName: "reportId",
+  description: "Structured assessment of physical and infrastructural damage following an emergency declaration.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    reportId: str(),
-    assessmentDate: ts(),
-    structuralDamageCount: int(),
-    estimatedCasualties: int(),
-    infrastructureLossRatio: dbl(),
-    assessmentNotes: str(),
-    declarationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    assessmentScope: str(),
+    structuralDamageRatio: dbl(),
+    casualtyEstimate: int(),
+    infrastructureLossSummary: str(),
+    filedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,23 +182,25 @@ export const objEmergencySupplyDispatch = defineObject({
   apiName: "EmergencySupplyDispatch",
   displayName: "Emergency Supply Dispatch",
   pluralDisplayName: "Emergency Supply Dispatchs",
-  description: "A record of emergency supply shipments (food, water, medical, shelter) dispatched in response to a declared emergency.",
-  primaryKeyPropertyApiName: "dispatchId",
-  titlePropertyApiName: "dispatchId",
+  description: "Record of emergency supply shipments dispatched in response to a declared emergency.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    dispatchId: str(),
+    entityId: str(),
     supplyCategory: str(),
     quantity: int(),
+    destinationZone: str(),
     dispatchedAt: ts(),
-    carveOutApproved: bool(),
-    destinationRegion: str(),
-    declarationId: str(),
-    carveOutId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    carveOutLinked: bool(),
+    dispatchDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -160,22 +210,24 @@ export const objEvacuationCheckIn = defineObject({
   apiName: "EvacuationCheckIn",
   displayName: "Evacuation Check-In",
   pluralDisplayName: "Evacuation Check-Ins",
-  description: "A record of an individual or household checking in during a mass evacuation event, tracking shelter status and well-being.",
-  primaryKeyPropertyApiName: "checkInId",
-  titlePropertyApiName: "checkInId",
+  description: "Record of an individual or group checking in at an evacuation shelter or safe zone.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    checkInId: str(),
-    householdSize: int(),
-    shelterStatus: str(),
-    checkInTime: ts(),
+    entityId: str(),
+    shelterId: str(),
+    partySize: int(),
+    checkedInAt: ts(),
     medicalNeedsFlag: bool(),
-    relocationTarget: str(),
-    declarationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    checkInDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -185,21 +237,24 @@ export const objSilentKazaoriReview = defineObject({
   apiName: "SilentKazaoriReview",
   displayName: "Silent Kazaori Review",
   pluralDisplayName: "Silent Kazaori Reviews",
-  description: "An internal governance review record that audits emergency actions for compliance with declaration gates, consent requirements, and Sphere/ICRC/IFRC standards.",
-  primaryKeyPropertyApiName: "reviewId",
-  titlePropertyApiName: "reviewId",
+  description: "Governed silent review record for auditing emergency response actions without public disclosure.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    reviewId: str(),
-    reviewDate: ts(),
-    complianceScore: dbl(),
-    gatesPassed: bool(),
-    reviewerRole: str(),
-    findingsSummary: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    reviewScope: str(),
+    reviewerIdentity: str(),
+    reviewCompletedAt: ts(),
+    findingsDigest: str(),
+    reviewPassed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -209,28 +264,31 @@ export const objEmergencyCarveOutLog = defineObject({
   apiName: "EmergencyCarveOutLog",
   displayName: "Emergency Carve-Out Log",
   pluralDisplayName: "Emergency Carve-Out Logs",
-  description: "An audit log recording emergency carve-out authorizations that bypass standard gates under declared emergency conditions.",
-  primaryKeyPropertyApiName: "carveOutId",
-  titlePropertyApiName: "carveOutId",
+  description: "Audit log recording authorized carve-outs from standard emergency response protocols.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    carveOutId: str(),
+    entityId: str(),
+    carveOutReason: str(),
     authorizedBy: str(),
     authorizedAt: ts(),
-    scopeDescription: str(),
-    isActive: bool(),
     expiryTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    carveOutDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkDeclarationTriggersAssessment = defineLink({
-  apiName: "declarationTriggersAssessment",
+export const linkDeclarationAssessments = defineLink({
+  apiName: "declarationAssessments",
   one: {
     object: objEmergencyDeclaration,
     metadata: {
@@ -243,17 +301,17 @@ export const linkDeclarationTriggersAssessment = defineLink({
   toMany: {
     object: objDamageAssessmentReport,
     metadata: {
-      apiName: "triggeringDeclaration",
-      displayName: "triggeringDeclaration",
-      pluralDisplayName: "triggeringDeclaration",
+      apiName: "parentDeclaration",
+      displayName: "parentDeclaration",
+      pluralDisplayName: "parentDeclaration",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "declarationId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkDeclarationAuthorizesDispatch = defineLink({
-  apiName: "declarationAuthorizesDispatch",
+export const linkDeclarationDispatches = defineLink({
+  apiName: "declarationDispatches",
   one: {
     object: objEmergencyDeclaration,
     metadata: {
@@ -266,17 +324,17 @@ export const linkDeclarationAuthorizesDispatch = defineLink({
   toMany: {
     object: objEmergencySupplyDispatch,
     metadata: {
-      apiName: "authorizingDeclaration",
-      displayName: "authorizingDeclaration",
-      pluralDisplayName: "authorizingDeclaration",
+      apiName: "parentDeclaration",
+      displayName: "parentDeclaration",
+      pluralDisplayName: "parentDeclaration",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "declarationId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkDeclarationDrivesEvacuation = defineLink({
-  apiName: "declarationDrivesEvacuation",
+export const linkDeclarationEvacuations = defineLink({
+  apiName: "declarationEvacuations",
   one: {
     object: objEmergencyDeclaration,
     metadata: {
@@ -289,19 +347,19 @@ export const linkDeclarationDrivesEvacuation = defineLink({
   toMany: {
     object: objEvacuationCheckIn,
     metadata: {
-      apiName: "drivingDeclaration",
-      displayName: "drivingDeclaration",
-      pluralDisplayName: "drivingDeclaration",
+      apiName: "parentDeclaration",
+      displayName: "parentDeclaration",
+      pluralDisplayName: "parentDeclaration",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "declarationId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkDispatchRequiresCarveOut = defineLink({
-  apiName: "dispatchRequiresCarveOut",
+export const linkDispatchCarveOuts = defineLink({
+  apiName: "dispatchCarveOuts",
   one: {
-    object: objEmergencyCarveOutLog,
+    object: objEmergencySupplyDispatch,
     metadata: {
       apiName: "carveOutLogs",
       displayName: "carveOutLogs",
@@ -310,49 +368,95 @@ export const linkDispatchRequiresCarveOut = defineLink({
     },
   },
   toMany: {
-    object: objEmergencySupplyDispatch,
+    object: objEmergencyCarveOutLog,
     metadata: {
-      apiName: "requiringCarveOut",
-      displayName: "requiringCarveOut",
-      pluralDisplayName: "requiringCarveOut",
+      apiName: "parentDispatch",
+      displayName: "parentDispatch",
+      pluralDisplayName: "parentDispatch",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "carveOutId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkReviewAuditsDeclaration = defineLink({
-  apiName: "reviewAuditsDeclaration",
+export const linkDeclarationReviews = defineLink({
+  apiName: "declarationReviews",
   one: {
+    object: objEmergencyDeclaration,
+    metadata: {
+      apiName: "silentReviews",
+      displayName: "silentReviews",
+      pluralDisplayName: "silentReviews",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objSilentKazaoriReview,
     metadata: {
-      apiName: "reviewRecords",
-      displayName: "reviewRecords",
-      pluralDisplayName: "reviewRecords",
+      apiName: "parentDeclaration",
+      displayName: "parentDeclaration",
+      pluralDisplayName: "parentDeclaration",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kazaoriCivilianDisasterResponseToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kazaoriCivilianDisasterResponseGovernedRecords",
+      displayName: "kazaoriCivilianDisasterResponseGovernedRecords",
+      pluralDisplayName: "kazaoriCivilianDisasterResponseGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objEmergencyDeclaration,
     metadata: {
-      apiName: "auditedDeclaration",
-      displayName: "auditedDeclaration",
-      pluralDisplayName: "auditedDeclaration",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "reviewId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kazaoriCivilianDisasterResponseToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kazaoriCivilianDisasterResponseDomainItems",
+      displayName: "kazaoriCivilianDisasterResponseDomainItems",
+      pluralDisplayName: "kazaoriCivilianDisasterResponseDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objEmergencyDeclaration,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionIssueEmergencyDeclaration = defineCreateObjectAction({
   objectType: objEmergencyDeclaration,
   apiName: "issue-emergency-declaration",
   displayName: "Issue Emergency Declaration",
-  description: "Formally declares a disaster emergency, establishing the governance gate for all downstream emergency effects.",
+  description: "Creates a new emergency declaration record gated by attestation digest and egress posture checks.",
   status: "active",
   parameterConfiguration: {
-    declarationId: reqStr(),
-    hazardType: reqStr(),
+    entityId: reqStr(),
+    declarationType: reqStr(),
     severityLevel: reqInt(),
     declaredAt: reqTs(),
     egressPermitted: reqBool(),
@@ -367,13 +471,13 @@ export const actionFileDamageAssessment = defineCreateObjectAction({
   objectType: objDamageAssessmentReport,
   apiName: "file-damage-assessment",
   displayName: "File Damage Assessment",
-  description: "Submits a structured damage assessment report linked to a triggering emergency declaration.",
+  description: "Files a damage assessment report linked to an active emergency declaration, computing structural damage ratio and casualty estimates.",
   status: "active",
   parameterConfiguration: {
-    reportId: reqStr(),
-    assessmentDate: reqTs(),
-    structuralDamageCount: reqInt(),
-    estimatedCasualties: reqInt(),
+    entityId: reqStr(),
+    assessmentScope: reqStr(),
+    structuralDamageRatio: reqDbl(),
+    casualtyEstimate: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -386,13 +490,13 @@ export const actionDispatchEmergencySupplies = defineCreateObjectAction({
   objectType: objEmergencySupplyDispatch,
   apiName: "dispatch-emergency-supplies",
   displayName: "Dispatch Emergency Supplies",
-  description: "Initiates an emergency supply dispatch, requiring carve-out approval when bypassing standard gates.",
+  description: "Dispatches emergency supplies to a destination zone, requiring an active declaration and optional carve-out linkage.",
   status: "active",
   parameterConfiguration: {
-    dispatchId: reqStr(),
+    entityId: reqStr(),
     supplyCategory: reqStr(),
     quantity: reqInt(),
-    dispatchedAt: reqTs(),
+    destinationZone: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -405,32 +509,13 @@ export const actionRecordEvacuationCheckIn = defineCreateObjectAction({
   objectType: objEvacuationCheckIn,
   apiName: "record-evacuation-check-in",
   displayName: "Record Evacuation Check-In",
-  description: "Logs a household or individual check-in during an active evacuation event.",
+  description: "Records an individual or group check-in at an evacuation shelter, flagging medical needs when present.",
   status: "active",
   parameterConfiguration: {
-    checkInId: reqStr(),
-    householdSize: reqInt(),
-    shelterStatus: reqStr(),
-    checkInTime: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAuthorizeCarveOut = defineCreateObjectAction({
-  objectType: objEmergencyCarveOutLog,
-  apiName: "authorize-carve-out",
-  displayName: "Authorize Emergency Carve-Out",
-  description: "Creates an emergency carve-out authorization that permits gated actions under declared emergency conditions.",
-  status: "active",
-  parameterConfiguration: {
-    carveOutId: reqStr(),
-    authorizedBy: reqStr(),
-    authorizedAt: reqTs(),
-    scopeDescription: reqStr(),
+    entityId: reqStr(),
+    shelterId: reqStr(),
+    partySize: reqInt(),
+    checkedInAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -442,14 +527,33 @@ export const actionAuthorizeCarveOut = defineCreateObjectAction({
 export const actionConductSilentReview = defineCreateObjectAction({
   objectType: objSilentKazaoriReview,
   apiName: "conduct-silent-review",
-  displayName: "Conduct Silent Kazaori Review",
-  description: "Initiates a governance review auditing emergency actions against declaration, consent, and standards compliance gates.",
+  displayName: "Conduct Silent Review",
+  description: "Initiates and completes a governed silent review of emergency response artifacts without public disclosure.",
   status: "active",
   parameterConfiguration: {
-    reviewId: reqStr(),
-    reviewDate: reqTs(),
-    complianceScore: reqDbl(),
-    gatesPassed: reqBool(),
+    entityId: reqStr(),
+    reviewScope: reqStr(),
+    reviewerIdentity: reqStr(),
+    reviewCompletedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionAuthorizeCarveOut = defineCreateObjectAction({
+  objectType: objEmergencyCarveOutLog,
+  apiName: "authorize-carve-out",
+  displayName: "Authorize Carve-Out",
+  description: "Authorizes a carve-out from standard emergency response protocols with justification, expiry, and digest binding.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    carveOutReason: reqStr(),
+    authorizedBy: reqStr(),
+    authorizedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

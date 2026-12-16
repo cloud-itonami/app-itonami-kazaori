@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kazaori")
   (:iri-base "https://itonami.cloud/ns/kazaori-civilian-disaster-response#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kazaori-civilian-disaster-response/EmergencyDeclaration
     (:extends [:kotoba/Resource])
-    (:implements [:kazaori-civilian-disaster-response/DomainGovernedArtifact])
-    (:primary-key :kazaori-civilian-disaster-response/declarationId)
-    (:required [:kazaori-civilian-disaster-response/declarationId :kazaori-civilian-disaster-response/hazardType :kazaori-civilian-disaster-response/severityLevel :kazaori-civilian-disaster-response/declaredAt :kazaori-civilian-disaster-response/attestationRequired :kazaori-civilian-disaster-response/affectedRegionCode :kazaori-civilian-disaster-response/reviewId])
-    (:invariant "All emergency effects (supply dispatch, evacuation coordination, carve-out activation) require an active EmergencyDeclaration with attestati")
-    (:meaning "Governance gate ensuring no emergency effect executes without a valid EmergencyDeclaration."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kazaori-civilian-disaster-response/entityId)
+    (:required [:kazaori-civilian-disaster-response/entityId :kazaori-civilian-disaster-response/declarationType :kazaori-civilian-disaster-response/severityLevel :kazaori-civilian-disaster-response/declaredAt :kazaori-civilian-disaster-response/issuingAuthority :kazaori-civilian-disaster-response/attestationDigest])
+    (:invariant "All response actions (dispatch, check-in, assessment) require an active EmergencyDeclaration with egressPermitted=true and executionMode=VAL")
+    (:meaning "Invariant gate requiring a valid EmergencyDeclaration before any downstream response action may execute."))
 
   (class :kazaori-civilian-disaster-response/DamageAssessmentReport
     (:extends [:kotoba/Resource])
-    (:implements [:kazaori-civilian-disaster-response/DomainGovernedArtifact])
-    (:primary-key :kazaori-civilian-disaster-response/reportId)
-    (:required [:kazaori-civilian-disaster-response/reportId :kazaori-civilian-disaster-response/assessmentDate :kazaori-civilian-disaster-response/structuralDamageCount :kazaori-civilian-disaster-response/estimatedCasualties :kazaori-civilian-disaster-response/infrastructureLossRatio :kazaori-civilian-disaster-response/assessmentNotes :kazaori-civilian-disaster-response/declarationId])
-    (:invariant "Every EmergencyCarveOutLog must have a non-null authorizedBy, authorizedAt, and expiryTimestamp; no carve-out may remain active past its exp")
-    (:meaning "Audit trail invariant ensuring every carve-out is logged and time-bounded."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kazaori-civilian-disaster-response/entityId)
+    (:required [:kazaori-civilian-disaster-response/entityId :kazaori-civilian-disaster-response/assessmentScope :kazaori-civilian-disaster-response/structuralDamageRatio :kazaori-civilian-disaster-response/casualtyEstimate :kazaori-civilian-disaster-response/infrastructureLossSummary :kazaori-civilian-disaster-response/filedAt])
+    (:invariant "Every EmergencyDeclaration, DamageAssessmentReport, EmergencySupplyDispatch, EvacuationCheckIn, SilentKazaoriReview, and EmergencyCarveOutLo")
+    (:meaning "Cryptographic binding layer ensuring each artifact is linked to its attestation digest for audit integrity."))
 
   (class :kazaori-civilian-disaster-response/EmergencySupplyDispatch
     (:extends [:kotoba/Resource])
-    (:implements [:kazaori-civilian-disaster-response/DomainGovernedArtifact])
-    (:primary-key :kazaori-civilian-disaster-response/dispatchId)
-    (:required [:kazaori-civilian-disaster-response/dispatchId :kazaori-civilian-disaster-response/supplyCategory :kazaori-civilian-disaster-response/quantity :kazaori-civilian-disaster-response/dispatchedAt :kazaori-civilian-disaster-response/carveOutApproved :kazaori-civilian-disaster-response/destinationRegion :kazaori-civilian-disaster-response/declarationId :kazaori-civilian-disaster-response/carveOutId])
-    (:invariant "Every active EmergencyDeclaration must have at least one SilentKazaoriReview with gatesPassed=true within the declaration's active window.")
-    (:meaning "Compliance invariant ensuring governance reviews cover all active declarations."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kazaori-civilian-disaster-response/entityId)
+    (:required [:kazaori-civilian-disaster-response/entityId :kazaori-civilian-disaster-response/supplyCategory :kazaori-civilian-disaster-response/quantity :kazaori-civilian-disaster-response/destinationZone :kazaori-civilian-disaster-response/dispatchedAt :kazaori-civilian-disaster-response/carveOutLinked :kazaori-civilian-disaster-response/dispatchDigest])
+    (:invariant "An EmergencyCarveOutLog is considered active only when expiryTimestamp is in the future relative to the current evaluation time; expired car")
+    (:meaning "Temporal boundary enforcing that carve-outs from standard protocol are time-limited."))
 
   (class :kazaori-civilian-disaster-response/EvacuationCheckIn
     (:extends [:kotoba/Resource])
-    (:implements [:kazaori-civilian-disaster-response/DomainGovernedArtifact])
-    (:primary-key :kazaori-civilian-disaster-response/checkInId)
-    (:required [:kazaori-civilian-disaster-response/checkInId :kazaori-civilian-disaster-response/householdSize :kazaori-civilian-disaster-response/shelterStatus :kazaori-civilian-disaster-response/checkInTime :kazaori-civilian-disaster-response/medicalNeedsFlag :kazaori-civilian-disaster-response/relocationTarget :kazaori-civilian-disaster-response/declarationId])
-    (:invariant "EvacuationCheckIn records may only be created for households associated with an active EmergencyDeclaration of hazardType massEvacuation.")
-    (:meaning "Consent invariant for evacuation tracking."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kazaori-civilian-disaster-response/entityId)
+    (:required [:kazaori-civilian-disaster-response/entityId :kazaori-civilian-disaster-response/shelterId :kazaori-civilian-disaster-response/partySize :kazaori-civilian-disaster-response/checkedInAt :kazaori-civilian-disaster-response/medicalNeedsFlag :kazaori-civilian-disaster-response/checkInDigest])
+    (:invariant "A SilentKazaoriReview is closed when reviewCompletedAt is set and findingsDigest is non-empty; open reviews block any new carve-out authoriz")
+    (:meaning "Governance closure ensuring silent reviews are completed and their findings are digest-locked."))
 
   (class :kazaori-civilian-disaster-response/SilentKazaoriReview
     (:extends [:kotoba/Resource])
-    (:implements [:kazaori-civilian-disaster-response/DomainGovernedArtifact])
-    (:primary-key :kazaori-civilian-disaster-response/reviewId)
-    (:required [:kazaori-civilian-disaster-response/reviewId :kazaori-civilian-disaster-response/reviewDate :kazaori-civilian-disaster-response/complianceScore :kazaori-civilian-disaster-response/gatesPassed :kazaori-civilian-disaster-response/reviewerRole :kazaori-civilian-disaster-response/findingsSummary])
-    (:invariant "A DamageAssessmentReport must be filed within 72 hours of its triggering EmergencyDeclaration's declaredAt timestamp.")
-    (:meaning "Timeliness invariant for damage assessments."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kazaori-civilian-disaster-response/entityId)
+    (:required [:kazaori-civilian-disaster-response/entityId :kazaori-civilian-disaster-response/reviewScope :kazaori-civilian-disaster-response/reviewerIdentity :kazaori-civilian-disaster-response/reviewCompletedAt :kazaori-civilian-disaster-response/findingsDigest :kazaori-civilian-disaster-response/reviewPassed])
+    (:invariant "No action may set egressPermitted=true on an EmergencyDeclaration unless the Green-Cross ADR-2608130100 posture check has been satisfied by")
+    (:meaning "ADR-2608130100 compliance gate controlling whether data or actions may leave the Itonami public-operations plane."))
 
   (class :kazaori-civilian-disaster-response/EmergencyCarveOutLog
     (:extends [:kotoba/Resource])
-    (:implements [:kazaori-civilian-disaster-response/DomainGovernedArtifact])
-    (:primary-key :kazaori-civilian-disaster-response/carveOutId)
-    (:required [:kazaori-civilian-disaster-response/carveOutId :kazaori-civilian-disaster-response/authorizedBy :kazaori-civilian-disaster-response/authorizedAt :kazaori-civilian-disaster-response/scopeDescription :kazaori-civilian-disaster-response/isActive :kazaori-civilian-disaster-response/expiryTimestamp])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kazaori-civilian-disaster-response/entityId)
+    (:required [:kazaori-civilian-disaster-response/entityId :kazaori-civilian-disaster-response/carveOutReason :kazaori-civilian-disaster-response/authorizedBy :kazaori-civilian-disaster-response/authorizedAt :kazaori-civilian-disaster-response/expiryTimestamp :kazaori-civilian-disaster-response/carveOutDigest])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An audit log recording emergency carve-out authorizations that bypass standard gates under declared emergency conditions."))
+    (:meaning "Audit log recording authorized carve-outs from standard emergency response protocols."))
 
-  (relation :kazaori-civilian-disaster-response/declarationTriggersAssessment
+  (relation :kazaori-civilian-disaster-response/declarationAssessments
     (:from :kazaori-civilian-disaster-response/EmergencyDeclaration)
     (:to :kazaori-civilian-disaster-response/DamageAssessmentReport)
-    (:foreign-key :kazaori-civilian-disaster-response/declarationId))
+    (:foreign-key :kazaori-civilian-disaster-response/entityId))
 
-  (relation :kazaori-civilian-disaster-response/declarationAuthorizesDispatch
+  (relation :kazaori-civilian-disaster-response/declarationDispatches
     (:from :kazaori-civilian-disaster-response/EmergencyDeclaration)
     (:to :kazaori-civilian-disaster-response/EmergencySupplyDispatch)
-    (:foreign-key :kazaori-civilian-disaster-response/declarationId))
+    (:foreign-key :kazaori-civilian-disaster-response/entityId))
 
-  (relation :kazaori-civilian-disaster-response/declarationDrivesEvacuation
+  (relation :kazaori-civilian-disaster-response/declarationEvacuations
     (:from :kazaori-civilian-disaster-response/EmergencyDeclaration)
     (:to :kazaori-civilian-disaster-response/EvacuationCheckIn)
-    (:foreign-key :kazaori-civilian-disaster-response/declarationId))
+    (:foreign-key :kazaori-civilian-disaster-response/entityId))
 
-  (relation :kazaori-civilian-disaster-response/dispatchRequiresCarveOut
-    (:from :kazaori-civilian-disaster-response/EmergencyCarveOutLog)
-    (:to :kazaori-civilian-disaster-response/EmergencySupplyDispatch)
-    (:foreign-key :kazaori-civilian-disaster-response/carveOutId))
+  (relation :kazaori-civilian-disaster-response/dispatchCarveOuts
+    (:from :kazaori-civilian-disaster-response/EmergencySupplyDispatch)
+    (:to :kazaori-civilian-disaster-response/EmergencyCarveOutLog)
+    (:foreign-key :kazaori-civilian-disaster-response/entityId))
 
-  (relation :kazaori-civilian-disaster-response/reviewAuditsDeclaration
-    (:from :kazaori-civilian-disaster-response/SilentKazaoriReview)
-    (:to :kazaori-civilian-disaster-response/EmergencyDeclaration)
-    (:foreign-key :kazaori-civilian-disaster-response/reviewId))
+  (relation :kazaori-civilian-disaster-response/declarationReviews
+    (:from :kazaori-civilian-disaster-response/EmergencyDeclaration)
+    (:to :kazaori-civilian-disaster-response/SilentKazaoriReview)
+    (:foreign-key :kazaori-civilian-disaster-response/entityId))
+
+  (cross-relation :kazaori-civilian-disaster-response/kazaoriCivilianDisasterResponseToRepositoryAnchor
+    (:from :kazaori-civilian-disaster-response/EmergencyDeclaration)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kazaori-civilian-disaster-response/repositoryAnchorId))
+
+  (cross-relation :kazaori-civilian-disaster-response/kazaoriCivilianDisasterResponseToCanonicalParent
+    (:from :kazaori-civilian-disaster-response/EmergencyDeclaration)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kazaori-civilian-disaster-response/canonicalTargetId))
 
   (action :kazaori-civilian-disaster-response/issue-emergency-declaration
     (:target :kazaori-civilian-disaster-response/EmergencyDeclaration)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Formally declares a disaster emergency, establishing the governance gate for all downstream emergency effects."))
+    (:meaning "Creates a new emergency declaration record gated by attestation digest and egress posture checks."))
 
   (action :kazaori-civilian-disaster-response/file-damage-assessment
     (:target :kazaori-civilian-disaster-response/DamageAssessmentReport)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Submits a structured damage assessment report linked to a triggering emergency declaration."))
+    (:meaning "Files a damage assessment report linked to an active emergency declaration, computing structural damage ratio and casualty estimates."))
 
   (action :kazaori-civilian-disaster-response/dispatch-emergency-supplies
     (:target :kazaori-civilian-disaster-response/EmergencySupplyDispatch)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates an emergency supply dispatch, requiring carve-out approval when bypassing standard gates."))
+    (:meaning "Dispatches emergency supplies to a destination zone, requiring an active declaration and optional carve-out linkage."))
 
   (action :kazaori-civilian-disaster-response/record-evacuation-check-in
     (:target :kazaori-civilian-disaster-response/EvacuationCheckIn)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Logs a household or individual check-in during an active evacuation event."))
-
-  (action :kazaori-civilian-disaster-response/authorize-carve-out
-    (:target :kazaori-civilian-disaster-response/EmergencyCarveOutLog)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Creates an emergency carve-out authorization that permits gated actions under declared emergency conditions."))
+    (:meaning "Records an individual or group check-in at an evacuation shelter, flagging medical needs when present."))
 
   (action :kazaori-civilian-disaster-response/conduct-silent-review
     (:target :kazaori-civilian-disaster-response/SilentKazaoriReview)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates a governance review auditing emergency actions against declaration, consent, and standards compliance gates."))
+    (:meaning "Initiates and completes a governed silent review of emergency response artifacts without public disclosure."))
+
+  (action :kazaori-civilian-disaster-response/authorize-carve-out
+    (:target :kazaori-civilian-disaster-response/EmergencyCarveOutLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Authorizes a carve-out from standard emergency response protocols with justification, expiry, and digest binding."))
 
 )
