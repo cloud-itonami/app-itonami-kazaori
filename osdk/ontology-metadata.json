@@ -2,8 +2,8 @@
   "actionTypes": {
     "authorize-carve-out": {
       "apiName": "authorize-carve-out",
-      "description": "Creates an emergency carve-out authorization that permits gated actions under declared emergency conditions.",
-      "displayName": "Authorize Emergency Carve-Out",
+      "description": "Authorizes a carve-out from standard emergency response protocols with justification, expiry, and digest binding.",
+      "displayName": "Authorize Carve-Out",
       "operations": [
         {
           "objectTypeApiName": "EmergencyCarveOutLog",
@@ -29,12 +29,30 @@
           "required": true,
           "typeClasses": []
         },
-        "carveOutId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CarveOutId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "carveOutDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CarveOutDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "carveOutReason": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CarveOutReason",
           "required": true,
           "typeClasses": []
         },
@@ -53,6 +71,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -127,22 +154,22 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "scopeDescription": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ScopeDescription",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,8 +196,8 @@
     },
     "conduct-silent-review": {
       "apiName": "conduct-silent-review",
-      "description": "Initiates a governance review auditing emergency actions against declaration, consent, and standards compliance gates.",
-      "displayName": "Conduct Silent Kazaori Review",
+      "description": "Initiates and completes a governed silent review of emergency response artifacts without public disclosure.",
+      "displayName": "Conduct Silent Review",
       "operations": [
         {
           "objectTypeApiName": "SilentKazaoriReview",
@@ -178,13 +205,13 @@
         }
       ],
       "parameters": {
-        "complianceScore": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ComplianceScore",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -202,6 +229,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -232,22 +268,13 @@
             }
           }
         },
-        "findingsSummary": {
+        "findingsDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FindingsSummary",
+          "displayName": "FindingsDigest",
           "required": false,
-          "typeClasses": []
-        },
-        "gatesPassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "GatesPassed",
-          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -285,31 +312,58 @@
             }
           }
         },
-        "reviewDate": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewCompletedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReviewDate",
+          "displayName": "ReviewCompletedAt",
           "required": true,
           "typeClasses": []
         },
-        "reviewId": {
+        "reviewPassed": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "ReviewId",
-          "required": true,
-          "typeClasses": []
-        },
-        "reviewerRole": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReviewerRole",
+          "displayName": "ReviewPassed",
           "required": false,
+          "typeClasses": []
+        },
+        "reviewScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewScope",
+          "required": true,
+          "typeClasses": []
+        },
+        "reviewerIdentity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewerIdentity",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +390,7 @@
     },
     "dispatch-emergency-supplies": {
       "apiName": "dispatch-emergency-supplies",
-      "description": "Initiates an emergency supply dispatch, requiring carve-out approval when bypassing standard gates.",
+      "description": "Dispatches emergency supplies to a destination zone, requiring an active declaration and optional carve-out linkage.",
       "displayName": "Dispatch Emergency Supplies",
       "operations": [
         {
@@ -345,21 +399,21 @@
         }
       ],
       "parameters": {
-        "carveOutApproved": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "CarveOutApproved",
-          "required": false,
-          "typeClasses": []
-        },
-        "carveOutId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CarveOutId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "carveOutLinked": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "CarveOutLinked",
           "required": false,
           "typeClasses": []
         },
@@ -372,31 +426,22 @@
           "required": true,
           "typeClasses": []
         },
-        "declarationId": {
+        "destinationZone": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DeclarationId",
-          "required": false,
-          "typeClasses": []
-        },
-        "destinationRegion": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DestinationRegion",
-          "required": false,
-          "typeClasses": []
-        },
-        "dispatchId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DispatchId",
+          "displayName": "DestinationZone",
           "required": true,
+          "typeClasses": []
+        },
+        "dispatchDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DispatchDigest",
+          "required": false,
           "typeClasses": []
         },
         "dispatchedAt": {
@@ -405,7 +450,7 @@
           },
           "description": "",
           "displayName": "DispatchedAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -414,6 +459,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -479,6 +533,15 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "quantity": {
           "dataType": {
             "type": "integer"
@@ -486,6 +549,15 @@
           "description": "",
           "displayName": "Quantity",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "supplyCategory": {
@@ -521,7 +593,7 @@
     },
     "file-damage-assessment": {
       "apiName": "file-damage-assessment",
-      "description": "Submits a structured damage assessment report linked to a triggering emergency declaration.",
+      "description": "Files a damage assessment report linked to an active emergency declaration, computing structural damage ratio and casualty estimates.",
       "displayName": "File Damage Assessment",
       "operations": [
         {
@@ -530,22 +602,31 @@
         }
       ],
       "parameters": {
-        "assessmentDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AssessmentDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "assessmentNotes": {
+        "assessmentScope": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssessmentNotes",
+          "displayName": "AssessmentScope",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "casualtyEstimate": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CasualtyEstimate",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -557,15 +638,6 @@
           "required": true,
           "typeClasses": []
         },
-        "declarationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DeclarationId",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -575,12 +647,12 @@
           "required": true,
           "typeClasses": []
         },
-        "estimatedCasualties": {
+        "entityId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EstimatedCasualties",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -610,6 +682,15 @@
               }
             }
           }
+        },
+        "filedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FiledAt",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -646,30 +727,39 @@
             }
           }
         },
-        "infrastructureLossRatio": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "InfrastructureLossRatio",
-          "required": false,
-          "typeClasses": []
-        },
-        "reportId": {
+        "infrastructureLossSummary": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportId",
-          "required": true,
+          "displayName": "InfrastructureLossSummary",
+          "required": false,
           "typeClasses": []
         },
-        "structuralDamageCount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "StructuralDamageCount",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "structuralDamageRatio": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "StructuralDamageRatio",
           "required": true,
           "typeClasses": []
         },
@@ -697,7 +787,7 @@
     },
     "issue-emergency-declaration": {
       "apiName": "issue-emergency-declaration",
-      "description": "Formally declares a disaster emergency, establishing the governance gate for all downstream emergency effects.",
+      "description": "Creates a new emergency declaration record gated by attestation digest and egress posture checks.",
       "displayName": "Issue Emergency Declaration",
       "operations": [
         {
@@ -706,21 +796,21 @@
         }
       ],
       "parameters": {
-        "affectedRegionCode": {
+        "attestationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AffectedRegionCode",
+          "displayName": "AttestationDigest",
           "required": false,
           "typeClasses": []
         },
-        "attestationRequired": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AttestationRequired",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -733,12 +823,12 @@
           "required": true,
           "typeClasses": []
         },
-        "declarationId": {
+        "declarationType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DeclarationId",
+          "displayName": "DeclarationType",
           "required": true,
           "typeClasses": []
         },
@@ -757,6 +847,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -822,21 +921,30 @@
             }
           }
         },
-        "hazardType": {
+        "issuingAuthority": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HazardType",
-          "required": true,
+          "displayName": "IssuingAuthority",
+          "required": false,
           "typeClasses": []
         },
-        "reviewId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -873,7 +981,7 @@
     },
     "record-evacuation-check-in": {
       "apiName": "record-evacuation-check-in",
-      "description": "Logs a household or individual check-in during an active evacuation event.",
+      "description": "Records an individual or group check-in at an evacuation shelter, flagging medical needs when present.",
       "displayName": "Record Evacuation Check-In",
       "operations": [
         {
@@ -882,21 +990,30 @@
         }
       ],
       "parameters": {
-        "checkInId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CheckInId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "checkInTime": {
+        "checkInDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CheckInDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "checkedInAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CheckInTime",
+          "displayName": "CheckedInAt",
           "required": true,
           "typeClasses": []
         },
@@ -909,21 +1026,21 @@
           "required": true,
           "typeClasses": []
         },
-        "declarationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DeclarationId",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -989,15 +1106,6 @@
             }
           }
         },
-        "householdSize": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "HouseholdSize",
-          "required": true,
-          "typeClasses": []
-        },
         "medicalNeedsFlag": {
           "dataType": {
             "type": "boolean"
@@ -1007,21 +1115,39 @@
           "required": false,
           "typeClasses": []
         },
-        "relocationTarget": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RelocationTarget",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "shelterStatus": {
+        "partySize": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PartySize",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShelterStatus",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "shelterId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShelterId",
           "required": true,
           "typeClasses": []
         },
@@ -1050,117 +1176,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kazaori under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DamageAssessmentReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1169,11 +1287,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "triggeringDeclaration",
+          "apiName": "parentDeclaration",
           "cardinality": "ONE",
-          "displayName": "triggeringDeclaration",
-          "foreignKeyPropertyApiName": "declarationId",
-          "linkTypeRid": "ri.EmergencyDeclaration.declaration-triggers-assessment.DamageAssessmentReport",
+          "displayName": "parentDeclaration",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EmergencyDeclaration.declaration-assessments.DamageAssessmentReport",
           "objectTypeApiName": "EmergencyDeclaration",
           "status": "ACTIVE"
         }
@@ -1182,7 +1300,7 @@
         "aliases": [],
         "apiName": "DamageAssessmentReport",
         "datasources": [],
-        "description": "A structured report documenting assessed physical, infrastructural, and human impact following a declared emergency event.",
+        "description": "Structured assessment of physical and infrastructural damage following an emergency declaration.",
         "displayName": "Damage Assessment Report",
         "icon": {
           "color": "#2D72D2",
@@ -1190,26 +1308,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "reportId",
+        "primaryKey": "entityId",
         "properties": {
-          "assessmentDate": {
+          "assessmentScope": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AssessmentDate",
-            "rid": "ri.DamageAssessmentReport.assessmentDate",
+            "displayName": "AssessmentScope",
+            "rid": "ri.DamageAssessmentReport.assessmentScope",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "assessmentNotes": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssessmentNotes",
-            "rid": "ri.DamageAssessmentReport.assessmentNotes",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DamageAssessmentReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "casualtyEstimate": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CasualtyEstimate",
+            "rid": "ri.DamageAssessmentReport.casualtyEstimate",
             "status": {
               "type": "active"
             },
@@ -1228,18 +1358,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "declarationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DeclarationId",
-            "rid": "ri.DamageAssessmentReport.declarationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1252,12 +1370,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedCasualties": {
+          "entityId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "EstimatedCasualties",
-            "rid": "ri.DamageAssessmentReport.estimatedCasualties",
+            "displayName": "EntityId",
+            "rid": "ri.DamageAssessmentReport.entityId",
             "status": {
               "type": "active"
             },
@@ -1276,6 +1394,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "filedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FiledAt",
+            "rid": "ri.DamageAssessmentReport.filedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1288,36 +1418,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "infrastructureLossRatio": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "InfrastructureLossRatio",
-            "rid": "ri.DamageAssessmentReport.infrastructureLossRatio",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reportId": {
+          "infrastructureLossSummary": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportId",
-            "rid": "ri.DamageAssessmentReport.reportId",
+            "displayName": "InfrastructureLossSummary",
+            "rid": "ri.DamageAssessmentReport.infrastructureLossSummary",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "structuralDamageCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "StructuralDamageCount",
-            "rid": "ri.DamageAssessmentReport.structuralDamageCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DamageAssessmentReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DamageAssessmentReport.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "structuralDamageRatio": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "StructuralDamageRatio",
+            "rid": "ri.DamageAssessmentReport.structuralDamageRatio",
             "status": {
               "type": "active"
             },
@@ -1351,14 +1493,14 @@
         },
         "rid": "ri.DamageAssessmentReport",
         "status": "ACTIVE",
-        "titleProperty": "reportId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "EmergencyCarveOutLog": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1367,10 +1509,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "carveOutLogs",
-          "cardinality": "MANY",
-          "displayName": "carveOutLogs",
-          "linkTypeRid": "ri.EmergencyCarveOutLog.dispatch-requires-carve-out.EmergencySupplyDispatch",
+          "apiName": "parentDispatch",
+          "cardinality": "ONE",
+          "displayName": "parentDispatch",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EmergencySupplyDispatch.dispatch-carve-outs.EmergencyCarveOutLog",
           "objectTypeApiName": "EmergencySupplyDispatch",
           "status": "ACTIVE"
         }
@@ -1379,7 +1522,7 @@
         "aliases": [],
         "apiName": "EmergencyCarveOutLog",
         "datasources": [],
-        "description": "An audit log recording emergency carve-out authorizations that bypass standard gates under declared emergency conditions.",
+        "description": "Audit log recording authorized carve-outs from standard emergency response protocols.",
         "displayName": "Emergency Carve-Out Log",
         "icon": {
           "color": "#2D72D2",
@@ -1387,7 +1530,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "carveOutId",
+        "primaryKey": "entityId",
         "properties": {
           "authorizedAt": {
             "dataType": {
@@ -1413,12 +1556,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "carveOutId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CarveOutId",
-            "rid": "ri.EmergencyCarveOutLog.carveOutId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EmergencyCarveOutLog.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "carveOutDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CarveOutDigest",
+            "rid": "ri.EmergencyCarveOutLog.carveOutDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "carveOutReason": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CarveOutReason",
+            "rid": "ri.EmergencyCarveOutLog.carveOutReason",
             "status": {
               "type": "active"
             },
@@ -1443,6 +1610,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.EmergencyCarveOutLog.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.EmergencyCarveOutLog.entityId",
             "status": {
               "type": "active"
             },
@@ -1485,24 +1664,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.EmergencyCarveOutLog.isActive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EmergencyCarveOutLog.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scopeDescription": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScopeDescription",
-            "rid": "ri.EmergencyCarveOutLog.scopeDescription",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EmergencyCarveOutLog.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1536,14 +1715,14 @@
         },
         "rid": "ri.EmergencyCarveOutLog",
         "status": "ACTIVE",
-        "titleProperty": "carveOutId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "EmergencyDeclaration": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1555,7 +1734,7 @@
           "apiName": "assessmentReports",
           "cardinality": "MANY",
           "displayName": "assessmentReports",
-          "linkTypeRid": "ri.EmergencyDeclaration.declaration-triggers-assessment.DamageAssessmentReport",
+          "linkTypeRid": "ri.EmergencyDeclaration.declaration-assessments.DamageAssessmentReport",
           "objectTypeApiName": "DamageAssessmentReport",
           "status": "ACTIVE"
         },
@@ -1563,7 +1742,7 @@
           "apiName": "supplyDispatches",
           "cardinality": "MANY",
           "displayName": "supplyDispatches",
-          "linkTypeRid": "ri.EmergencyDeclaration.declaration-authorizes-dispatch.EmergencySupplyDispatch",
+          "linkTypeRid": "ri.EmergencyDeclaration.declaration-dispatches.EmergencySupplyDispatch",
           "objectTypeApiName": "EmergencySupplyDispatch",
           "status": "ACTIVE"
         },
@@ -1571,17 +1750,34 @@
           "apiName": "evacuationCheckIns",
           "cardinality": "MANY",
           "displayName": "evacuationCheckIns",
-          "linkTypeRid": "ri.EmergencyDeclaration.declaration-drives-evacuation.EvacuationCheckIn",
+          "linkTypeRid": "ri.EmergencyDeclaration.declaration-evacuations.EvacuationCheckIn",
           "objectTypeApiName": "EvacuationCheckIn",
           "status": "ACTIVE"
         },
         {
-          "apiName": "auditedDeclaration",
-          "cardinality": "ONE",
-          "displayName": "auditedDeclaration",
-          "foreignKeyPropertyApiName": "reviewId",
-          "linkTypeRid": "ri.SilentKazaoriReview.review-audits-declaration.EmergencyDeclaration",
+          "apiName": "silentReviews",
+          "cardinality": "MANY",
+          "displayName": "silentReviews",
+          "linkTypeRid": "ri.EmergencyDeclaration.declaration-reviews.SilentKazaoriReview",
           "objectTypeApiName": "SilentKazaoriReview",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kazaori-civilian-disaster-response-to-repository-anchor.EmergencyDeclaration",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kazaori-civilian-disaster-response-to-canonical-parent.EmergencyDeclaration",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1589,7 +1785,7 @@
         "aliases": [],
         "apiName": "EmergencyDeclaration",
         "datasources": [],
-        "description": "A formal declaration of a disaster emergency event (earthquake, typhoon, flood, wildfire, pandemic, power outage, water/food shortage, building damage, or mass evacuation) that gat",
+        "description": "Formal declaration of a disaster emergency event that gates all downstream response actions.",
         "displayName": "Emergency Declaration",
         "icon": {
           "color": "#2D72D2",
@@ -1597,26 +1793,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "declarationId",
+        "primaryKey": "entityId",
         "properties": {
-          "affectedRegionCode": {
+          "attestationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AffectedRegionCode",
-            "rid": "ri.EmergencyDeclaration.affectedRegionCode",
+            "displayName": "AttestationDigest",
+            "rid": "ri.EmergencyDeclaration.attestationDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "attestationRequired": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "AttestationRequired",
-            "rid": "ri.EmergencyDeclaration.attestationRequired",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EmergencyDeclaration.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1635,12 +1831,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "declarationId": {
+          "declarationType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DeclarationId",
-            "rid": "ri.EmergencyDeclaration.declarationId",
+            "displayName": "DeclarationType",
+            "rid": "ri.EmergencyDeclaration.declarationType",
             "status": {
               "type": "active"
             },
@@ -1671,6 +1867,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.EmergencyDeclaration.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1695,24 +1903,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hazardType": {
+          "issuingAuthority": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HazardType",
-            "rid": "ri.EmergencyDeclaration.hazardType",
+            "displayName": "IssuingAuthority",
+            "rid": "ri.EmergencyDeclaration.issuingAuthority",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewId",
-            "rid": "ri.EmergencyDeclaration.reviewId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EmergencyDeclaration.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EmergencyDeclaration.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1758,14 +1978,14 @@
         },
         "rid": "ri.EmergencyDeclaration",
         "status": "ACTIVE",
-        "titleProperty": "declarationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "EmergencySupplyDispatch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1774,20 +1994,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "authorizingDeclaration",
+          "apiName": "parentDeclaration",
           "cardinality": "ONE",
-          "displayName": "authorizingDeclaration",
-          "foreignKeyPropertyApiName": "declarationId",
-          "linkTypeRid": "ri.EmergencyDeclaration.declaration-authorizes-dispatch.EmergencySupplyDispatch",
+          "displayName": "parentDeclaration",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EmergencyDeclaration.declaration-dispatches.EmergencySupplyDispatch",
           "objectTypeApiName": "EmergencyDeclaration",
           "status": "ACTIVE"
         },
         {
-          "apiName": "requiringCarveOut",
-          "cardinality": "ONE",
-          "displayName": "requiringCarveOut",
-          "foreignKeyPropertyApiName": "carveOutId",
-          "linkTypeRid": "ri.EmergencyCarveOutLog.dispatch-requires-carve-out.EmergencySupplyDispatch",
+          "apiName": "carveOutLogs",
+          "cardinality": "MANY",
+          "displayName": "carveOutLogs",
+          "linkTypeRid": "ri.EmergencySupplyDispatch.dispatch-carve-outs.EmergencyCarveOutLog",
           "objectTypeApiName": "EmergencyCarveOutLog",
           "status": "ACTIVE"
         }
@@ -1796,7 +2015,7 @@
         "aliases": [],
         "apiName": "EmergencySupplyDispatch",
         "datasources": [],
-        "description": "A record of emergency supply shipments (food, water, medical, shelter) dispatched in response to a declared emergency.",
+        "description": "Record of emergency supply shipments dispatched in response to a declared emergency.",
         "displayName": "Emergency Supply Dispatch",
         "icon": {
           "color": "#2D72D2",
@@ -1804,26 +2023,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "dispatchId",
+        "primaryKey": "entityId",
         "properties": {
-          "carveOutApproved": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "CarveOutApproved",
-            "rid": "ri.EmergencySupplyDispatch.carveOutApproved",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EmergencySupplyDispatch.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "carveOutId": {
+          "carveOutLinked": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "CarveOutId",
-            "rid": "ri.EmergencySupplyDispatch.carveOutId",
+            "displayName": "CarveOutLinked",
+            "rid": "ri.EmergencySupplyDispatch.carveOutLinked",
             "status": {
               "type": "active"
             },
@@ -1842,36 +2061,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "declarationId": {
+          "destinationZone": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DeclarationId",
-            "rid": "ri.EmergencySupplyDispatch.declarationId",
+            "displayName": "DestinationZone",
+            "rid": "ri.EmergencySupplyDispatch.destinationZone",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "destinationRegion": {
+          "dispatchDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DestinationRegion",
-            "rid": "ri.EmergencySupplyDispatch.destinationRegion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dispatchId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DispatchId",
-            "rid": "ri.EmergencySupplyDispatch.dispatchId",
+            "displayName": "DispatchDigest",
+            "rid": "ri.EmergencySupplyDispatch.dispatchDigest",
             "status": {
               "type": "active"
             },
@@ -1902,6 +2109,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.EmergencySupplyDispatch.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1926,12 +2145,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EmergencySupplyDispatch.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "quantity": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "Quantity",
             "rid": "ri.EmergencySupplyDispatch.quantity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EmergencySupplyDispatch.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1977,14 +2220,14 @@
         },
         "rid": "ri.EmergencySupplyDispatch",
         "status": "ACTIVE",
-        "titleProperty": "dispatchId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "EvacuationCheckIn": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1993,11 +2236,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "drivingDeclaration",
+          "apiName": "parentDeclaration",
           "cardinality": "ONE",
-          "displayName": "drivingDeclaration",
-          "foreignKeyPropertyApiName": "declarationId",
-          "linkTypeRid": "ri.EmergencyDeclaration.declaration-drives-evacuation.EvacuationCheckIn",
+          "displayName": "parentDeclaration",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EmergencyDeclaration.declaration-evacuations.EvacuationCheckIn",
           "objectTypeApiName": "EmergencyDeclaration",
           "status": "ACTIVE"
         }
@@ -2006,7 +2249,7 @@
         "aliases": [],
         "apiName": "EvacuationCheckIn",
         "datasources": [],
-        "description": "A record of an individual or household checking in during a mass evacuation event, tracking shelter status and well-being.",
+        "description": "Record of an individual or group checking in at an evacuation shelter or safe zone.",
         "displayName": "Evacuation Check-In",
         "icon": {
           "color": "#2D72D2",
@@ -2014,26 +2257,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "checkInId",
+        "primaryKey": "entityId",
         "properties": {
-          "checkInId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CheckInId",
-            "rid": "ri.EvacuationCheckIn.checkInId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EvacuationCheckIn.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "checkInTime": {
+          "checkInDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CheckInDigest",
+            "rid": "ri.EvacuationCheckIn.checkInDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checkedInAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CheckInTime",
-            "rid": "ri.EvacuationCheckIn.checkInTime",
+            "displayName": "CheckedInAt",
+            "rid": "ri.EvacuationCheckIn.checkedInAt",
             "status": {
               "type": "active"
             },
@@ -2052,24 +2307,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "declarationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DeclarationId",
-            "rid": "ri.EvacuationCheckIn.declarationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.EvacuationCheckIn.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.EvacuationCheckIn.entityId",
             "status": {
               "type": "active"
             },
@@ -2100,18 +2355,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "householdSize": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "HouseholdSize",
-            "rid": "ri.EvacuationCheckIn.householdSize",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "medicalNeedsFlag": {
             "dataType": {
               "type": "boolean"
@@ -2124,24 +2367,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relocationTarget": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RelocationTarget",
-            "rid": "ri.EvacuationCheckIn.relocationTarget",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EvacuationCheckIn.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shelterStatus": {
+          "partySize": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PartySize",
+            "rid": "ri.EvacuationCheckIn.partySize",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShelterStatus",
-            "rid": "ri.EvacuationCheckIn.shelterStatus",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EvacuationCheckIn.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shelterId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShelterId",
+            "rid": "ri.EvacuationCheckIn.shelterId",
             "status": {
               "type": "active"
             },
@@ -2175,14 +2442,14 @@
         },
         "rid": "ri.EvacuationCheckIn",
         "status": "ACTIVE",
-        "titleProperty": "checkInId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SilentKazaoriReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2191,10 +2458,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "reviewRecords",
-          "cardinality": "MANY",
-          "displayName": "reviewRecords",
-          "linkTypeRid": "ri.SilentKazaoriReview.review-audits-declaration.EmergencyDeclaration",
+          "apiName": "parentDeclaration",
+          "cardinality": "ONE",
+          "displayName": "parentDeclaration",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EmergencyDeclaration.declaration-reviews.SilentKazaoriReview",
           "objectTypeApiName": "EmergencyDeclaration",
           "status": "ACTIVE"
         }
@@ -2203,7 +2471,7 @@
         "aliases": [],
         "apiName": "SilentKazaoriReview",
         "datasources": [],
-        "description": "An internal governance review record that audits emergency actions for compliance with declaration gates, consent requirements, and Sphere/ICRC/IFRC standards.",
+        "description": "Governed silent review record for auditing emergency response actions without public disclosure.",
         "displayName": "Silent Kazaori Review",
         "icon": {
           "color": "#2D72D2",
@@ -2211,14 +2479,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "reviewId",
+        "primaryKey": "entityId",
         "properties": {
-          "complianceScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ComplianceScore",
-            "rid": "ri.SilentKazaoriReview.complianceScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilentKazaoriReview.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2249,6 +2517,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SilentKazaoriReview.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2261,24 +2541,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findingsSummary": {
+          "findingsDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FindingsSummary",
-            "rid": "ri.SilentKazaoriReview.findingsSummary",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gatesPassed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "GatesPassed",
-            "rid": "ri.SilentKazaoriReview.gatesPassed",
+            "displayName": "FindingsDigest",
+            "rid": "ri.SilentKazaoriReview.findingsDigest",
             "status": {
               "type": "active"
             },
@@ -2297,36 +2565,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewDate": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilentKazaoriReview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilentKazaoriReview.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewCompletedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ReviewDate",
-            "rid": "ri.SilentKazaoriReview.reviewDate",
+            "displayName": "ReviewCompletedAt",
+            "rid": "ri.SilentKazaoriReview.reviewCompletedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewId": {
+          "reviewPassed": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ReviewId",
-            "rid": "ri.SilentKazaoriReview.reviewId",
+            "displayName": "ReviewPassed",
+            "rid": "ri.SilentKazaoriReview.reviewPassed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewerRole": {
+          "reviewScope": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewerRole",
-            "rid": "ri.SilentKazaoriReview.reviewerRole",
+            "displayName": "ReviewScope",
+            "rid": "ri.SilentKazaoriReview.reviewScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewerIdentity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewerIdentity",
+            "rid": "ri.SilentKazaoriReview.reviewerIdentity",
             "status": {
               "type": "active"
             },
@@ -2360,57 +2664,179 @@
         },
         "rid": "ri.SilentKazaoriReview",
         "status": "ACTIVE",
-        "titleProperty": "reviewId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kazaoriCivilianDisasterResponseGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kazaoriCivilianDisasterResponseGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kazaori-civilian-disaster-response-to-repository-anchor.EmergencyDeclaration",
+          "objectTypeApiName": "EmergencyDeclaration",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kazaoriCivilianDisasterResponseDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kazaoriCivilianDisasterResponseDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kazaori-civilian-disaster-response-to-canonical-parent.EmergencyDeclaration",
+          "objectTypeApiName": "EmergencyDeclaration",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKazaori",
-    "description": "Governed ontology for a religious-corp civilian disaster response substrate covering emergency declarations, damage assessments, supply dispatch, evacuation check-ins, and silencing reviews across the",
-    "displayName": "Kazaori Civilian Disaster Response Ontology",
+    "description": "Governed civilian disaster-response ontology covering emergency declarations, damage assessments, supply dispatches, evacuation check-ins, silent reviews, and carve-out logs for the Kazaori religious-",
+    "displayName": "Kazaori Disaster Response Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kazaori-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

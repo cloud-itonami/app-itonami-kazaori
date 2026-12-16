@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueEmergencyDeclaration {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    affectedRegionCode: {
-      displayName: 'AffectedRegionCode';
+    attestationDigest: {
+      displayName: 'AttestationDigest';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    attestationRequired: {
-      displayName: 'AttestationRequired';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,8 +29,8 @@ export namespace issueEmergencyDeclaration {
       nullable: false;
       type: 'timestamp';
     };
-    declarationId: {
-      displayName: 'DeclarationId';
+    declarationType: {
+      displayName: 'DeclarationType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,6 +47,12 @@ export namespace issueEmergencyDeclaration {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -59,14 +65,20 @@ export namespace issueEmergencyDeclaration {
       nullable: false;
       type: 'string';
     };
-    hazardType: {
-      displayName: 'HazardType';
+    issuingAuthority: {
+      displayName: 'IssuingAuthority';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    reviewId: {
-      displayName: 'ReviewId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,28 +104,32 @@ export namespace issueEmergencyDeclaration {
   };
 
   /**
-   * Formally declares a disaster emergency, establishing the governance gate for all downstream emergency effects.
+   * Creates a new emergency declaration record gated by attestation digest and egress posture checks.
    */
   export interface Params {
-    readonly affectedRegionCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly attestationDigest?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly attestationRequired?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly declarationId: ActionParam.PrimitiveType<'string'>;
+    readonly declarationType: ActionParam.PrimitiveType<'string'>;
 
     readonly declaredAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hazardType: ActionParam.PrimitiveType<'string'>;
+    readonly issuingAuthority?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly severityLevel: ActionParam.PrimitiveType<'integer'>;
 
@@ -125,7 +141,7 @@ export namespace issueEmergencyDeclaration {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Formally declares a disaster emergency, establishing the governance gate for all downstream emergency effects.
+     * Creates a new emergency declaration record gated by attestation digest and egress posture checks.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueEmergencyDeclaration.Params,
@@ -140,22 +156,24 @@ export namespace issueEmergencyDeclaration {
 }
 
 /**
- * Formally declares a disaster emergency, establishing the governance gate for all downstream emergency effects.
+ * Creates a new emergency declaration record gated by attestation digest and egress posture checks.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [affectedRegionCode]
- * @param {ActionParam.PrimitiveType<"boolean">} [attestationRequired]
+ * @param {ActionParam.PrimitiveType<"string">} [attestationDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} declarationId
+ * @param {ActionParam.PrimitiveType<"string">} declarationType
  * @param {ActionParam.PrimitiveType<"timestamp">} declaredAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} hazardType
- * @param {ActionParam.PrimitiveType<"string">} [reviewId]
+ * @param {ActionParam.PrimitiveType<"string">} [issuingAuthority]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} severityLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace issueEmergencyDeclaration {
 export interface issueEmergencyDeclaration extends ActionDefinition<issueEmergencyDeclaration.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueEmergencyDeclaration';
-    description: 'Formally declares a disaster emergency, establishing the governance gate for all downstream emergency effects.';
+    description: 'Creates a new emergency declaration record gated by attestation digest and egress posture checks.';
     displayName: 'Issue Emergency Declaration';
     modifiedEntities: {
       EmergencyDeclaration: {

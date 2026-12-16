@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchEmergencySupplies {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    carveOutApproved: {
-      displayName: 'CarveOutApproved';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    carveOutId: {
-      displayName: 'CarveOutId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    carveOutLinked: {
+      displayName: 'CarveOutLinked';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,14 +29,14 @@ export namespace dispatchEmergencySupplies {
       nullable: false;
       type: 'timestamp';
     };
-    declarationId: {
-      displayName: 'DeclarationId';
+    destinationZone: {
+      displayName: 'DestinationZone';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
-    destinationRegion: {
-      displayName: 'DestinationRegion';
+    dispatchDigest: {
+      displayName: 'DispatchDigest';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -44,20 +44,20 @@ export namespace dispatchEmergencySupplies {
     dispatchedAt: {
       displayName: 'DispatchedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
-    };
-    dispatchId: {
-      displayName: 'DispatchId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -71,11 +71,23 @@ export namespace dispatchEmergencySupplies {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     quantity: {
       displayName: 'Quantity';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     supplyCategory: {
       displayName: 'SupplyCategory';
@@ -98,30 +110,34 @@ export namespace dispatchEmergencySupplies {
   };
 
   /**
-   * Initiates an emergency supply dispatch, requiring carve-out approval when bypassing standard gates.
+   * Dispatches emergency supplies to a destination zone, requiring an active declaration and optional carve-out linkage.
    */
   export interface Params {
-    readonly carveOutApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly carveOutId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly carveOutLinked?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly declarationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly destinationZone: ActionParam.PrimitiveType<'string'>;
 
-    readonly destinationRegion?: ActionParam.PrimitiveType<'string'> | null;
+    readonly dispatchDigest?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly dispatchedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly dispatchId: ActionParam.PrimitiveType<'string'>;
+    readonly dispatchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly quantity: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly supplyCategory: ActionParam.PrimitiveType<'string'>;
 
@@ -133,7 +149,7 @@ export namespace dispatchEmergencySupplies {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates an emergency supply dispatch, requiring carve-out approval when bypassing standard gates.
+     * Dispatches emergency supplies to a destination zone, requiring an active declaration and optional carve-out linkage.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchEmergencySupplies.Params,
@@ -148,23 +164,25 @@ export namespace dispatchEmergencySupplies {
 }
 
 /**
- * Initiates an emergency supply dispatch, requiring carve-out approval when bypassing standard gates.
+ * Dispatches emergency supplies to a destination zone, requiring an active declaration and optional carve-out linkage.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [carveOutApproved]
- * @param {ActionParam.PrimitiveType<"string">} [carveOutId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [carveOutLinked]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [declarationId]
- * @param {ActionParam.PrimitiveType<"string">} [destinationRegion]
- * @param {ActionParam.PrimitiveType<"timestamp">} dispatchedAt
- * @param {ActionParam.PrimitiveType<"string">} dispatchId
+ * @param {ActionParam.PrimitiveType<"string">} destinationZone
+ * @param {ActionParam.PrimitiveType<"string">} [dispatchDigest]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [dispatchedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} quantity
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} supplyCategory
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -172,7 +190,7 @@ export namespace dispatchEmergencySupplies {
 export interface dispatchEmergencySupplies extends ActionDefinition<dispatchEmergencySupplies.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchEmergencySupplies';
-    description: 'Initiates an emergency supply dispatch, requiring carve-out approval when bypassing standard gates.';
+    description: 'Dispatches emergency supplies to a destination zone, requiring an active declaration and optional carve-out linkage.';
     displayName: 'Dispatch Emergency Supplies';
     modifiedEntities: {
       EmergencySupplyDispatch: {

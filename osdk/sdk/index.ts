@@ -17,6 +17,8 @@ export {
   EmergencyDeclaration,
   EmergencySupplyDispatch,
   EvacuationCheckIn,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   SilentKazaoriReview,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

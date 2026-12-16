@@ -17,37 +17,45 @@ import type {
 
 export namespace EvacuationCheckIn {
   export type PropertyKeys =
-    | 'checkInId'
-    | 'checkInTime'
+    | 'canonicalTargetId'
+    | 'checkedInAt'
+    | 'checkInDigest'
     | 'createdAt'
-    | 'declarationId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'householdSize'
     | 'medicalNeedsFlag'
-    | 'relocationTarget'
-    | 'shelterStatus'
+    | 'ontologyVerificationState'
+    | 'partySize'
+    | 'repositoryAnchorId'
+    | 'shelterId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly drivingDeclaration: $SingleLinkAccessor<EmergencyDeclaration>;
+    readonly parentDeclaration: $SingleLinkAccessor<EmergencyDeclaration>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckInId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkInId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckInTime'
+     *   display name: 'CheckedInAt'
      */
-    readonly checkInTime: $PropType['timestamp'] | undefined;
+    readonly checkedInAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CheckInDigest'
+     */
+    readonly checkInDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +65,15 @@ export namespace EvacuationCheckIn {
     /**
      *   property status: active
      *
-     *   display name: 'DeclarationId'
-     */
-    readonly declarationId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,27 +89,33 @@ export namespace EvacuationCheckIn {
     /**
      *   property status: active
      *
-     *   display name: 'HouseholdSize'
-     */
-    readonly householdSize: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'MedicalNeedsFlag'
      */
     readonly medicalNeedsFlag: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelocationTarget'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly relocationTarget: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShelterStatus'
+     *   display name: 'PartySize'
      */
-    readonly shelterStatus: $PropType['string'] | undefined;
+    readonly partySize: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShelterId'
+     */
+    readonly shelterId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +149,16 @@ export interface EvacuationCheckIn extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EvacuationCheckIn';
-  primaryKeyApiName: 'checkInId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EvacuationCheckIn.ObjectSet;
     props: EvacuationCheckIn.Props;
     linksType: EvacuationCheckIn.Links;
     strictProps: EvacuationCheckIn.StrictProps;
-    requiredProps: 'checkInId';
+    requiredProps: 'entityId';
     apiName: 'EvacuationCheckIn';
-    description: 'A record of an individual or household checking in during a mass evacuation event, tracking shelter status and well-being.';
+    description: 'Record of an individual or group checking in at an evacuation shelter or safe zone.';
     displayName: 'Evacuation Check-In';
     icon: {
       type: 'blueprint';
@@ -153,30 +167,36 @@ export interface EvacuationCheckIn extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      drivingDeclaration: $ObjectMetadata.Link<EmergencyDeclaration, false>;
+      parentDeclaration: $ObjectMetadata.Link<EmergencyDeclaration, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'checkInId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckInId'
+       *   display name: 'CanonicalTargetId'
        */
-      checkInId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckInTime'
+       *   display name: 'CheckedInAt'
        */
-      checkInTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      checkedInAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CheckInDigest'
+       */
+      checkInDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +206,15 @@ export interface EvacuationCheckIn extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeclarationId'
-       */
-      declarationId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +230,33 @@ export interface EvacuationCheckIn extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HouseholdSize'
-       */
-      householdSize: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'MedicalNeedsFlag'
        */
       medicalNeedsFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelocationTarget'
+       *   display name: 'OntologyVerificationState'
        */
-      relocationTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShelterStatus'
+       *   display name: 'PartySize'
        */
-      shelterStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      partySize: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShelterId'
+       */
+      shelterId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +272,7 @@ export interface EvacuationCheckIn extends $ObjectTypeDefinition {
     };
     rid: 'ri.EvacuationCheckIn';
     status: 'ACTIVE';
-    titleProperty: 'checkInId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const EvacuationCheckIn = {
   type: 'object',
   apiName: 'EvacuationCheckIn',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'checkInId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EvacuationCheckIn',

@@ -19,19 +19,22 @@ export namespace EmergencyCarveOutLog {
   export type PropertyKeys =
     | 'authorizedAt'
     | 'authorizedBy'
-    | 'carveOutId'
+    | 'canonicalTargetId'
+    | 'carveOutDigest'
+    | 'carveOutReason'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'expiryTimestamp'
     | 'governanceStatus'
-    | 'isActive'
-    | 'scopeDescription'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly carveOutLogs: EmergencySupplyDispatch.ObjectSet;
+    readonly parentDispatch: $SingleLinkAccessor<EmergencySupplyDispatch>;
   }
 
   export interface Props {
@@ -50,9 +53,21 @@ export namespace EmergencyCarveOutLog {
     /**
      *   property status: active
      *
-     *   display name: 'CarveOutId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly carveOutId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CarveOutDigest'
+     */
+    readonly carveOutDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CarveOutReason'
+     */
+    readonly carveOutReason: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,6 +80,12 @@ export namespace EmergencyCarveOutLog {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -86,15 +107,15 @@ export namespace EmergencyCarveOutLog {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeDescription'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scopeDescription: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface EmergencyCarveOutLog extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EmergencyCarveOutLog';
-  primaryKeyApiName: 'carveOutId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EmergencyCarveOutLog.ObjectSet;
     props: EmergencyCarveOutLog.Props;
     linksType: EmergencyCarveOutLog.Links;
     strictProps: EmergencyCarveOutLog.StrictProps;
-    requiredProps: 'carveOutId';
+    requiredProps: 'entityId';
     apiName: 'EmergencyCarveOutLog';
-    description: 'An audit log recording emergency carve-out authorizations that bypass standard gates under declared emergency conditions.';
+    description: 'Audit log recording authorized carve-outs from standard emergency response protocols.';
     displayName: 'Emergency Carve-Out Log';
     icon: {
       type: 'blueprint';
@@ -146,16 +167,16 @@ export interface EmergencyCarveOutLog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      carveOutLogs: $ObjectMetadata.Link<EmergencySupplyDispatch, true>;
+      parentDispatch: $ObjectMetadata.Link<EmergencySupplyDispatch, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'carveOutId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -173,9 +194,21 @@ export interface EmergencyCarveOutLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CarveOutId'
+       *   display name: 'CanonicalTargetId'
        */
-      carveOutId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CarveOutDigest'
+       */
+      carveOutDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CarveOutReason'
+       */
+      carveOutReason: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +221,12 @@ export interface EmergencyCarveOutLog extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +248,15 @@ export interface EmergencyCarveOutLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeDescription'
+       *   display name: 'RepositoryAnchorId'
        */
-      scopeDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface EmergencyCarveOutLog extends $ObjectTypeDefinition {
     };
     rid: 'ri.EmergencyCarveOutLog';
     status: 'ACTIVE';
-    titleProperty: 'carveOutId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const EmergencyCarveOutLog = {
   type: 'object',
   apiName: 'EmergencyCarveOutLog',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'carveOutId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EmergencyCarveOutLog',
